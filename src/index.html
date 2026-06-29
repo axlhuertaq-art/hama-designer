@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hama Designer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Hama Designer</span>
+    </div>
+
+    <div class="topbar-group">
+      <button class="btn" id="btn-new" data-i18n="nav_new">Nuevo</button>
+      <button class="btn" id="btn-open" data-i18n="nav_open">Abrir</button>
+      <button class="btn" id="btn-save" data-i18n="nav_save">Guardar</button>
+      <button class="btn" id="btn-export" data-i18n="nav_export">Exportar PNG</button>
+    </div>
+
+    <div class="topbar-group grid-controls">
+      <label class="field">
+        <span data-i18n="board_label">Tablero</span>
+        <select id="preset">
+          <option value="14x14" data-i18n="preset_mini">Mini · 14×14</option>
+          <option value="29x29" selected data-i18n="preset_square">Cuadrado · 29×29</option>
+          <option value="57x57" data-i18n="preset_large">Grande · 57×57</option>
+          <option value="custom" data-i18n="preset_custom">Personalizado…</option>
+        </select>
+      </label>
+      <div class="field custom-size" id="custom-size" hidden>
+        <input type="number" id="in-cols" min="2" max="200" value="29" />
+        <span class="x">×</span>
+        <input type="number" id="in-rows" min="2" max="200" value="29" />
+        <button class="btn btn-sm" id="btn-apply-size" data-i18n="apply">Aplicar</button>
+      </div>
+    </div>
+
+    <div class="topbar-group right">
+      <select id="lang-select" class="lang-select" data-i18n-title="lang_t" title="Idioma"></select>
+      <div class="board-color-control" data-i18n-title="boardcolor_t" title="Color del tablero">
+        <span class="board-chip is-active" data-board="#232329" style="background:#232329"></span>
+        <span class="board-chip" data-board="#7D7D83" style="background:#7D7D83"></span>
+        <span class="board-chip" data-board="#F2F0EC" style="background:#F2F0EC"></span>
+        <span class="board-chip" data-board="#2F4A6B" style="background:#2F4A6B"></span>
+        <label class="board-custom" data-i18n-title="boardcustom_t" title="Color personalizado">
+          <input type="color" id="board-color" value="#232329" />
+        </label>
+      </div>
+      <button class="btn btn-icon" id="btn-undo" data-i18n-title="undo_t" title="Deshacer (Ctrl+Z)">↶</button>
+      <button class="btn btn-icon" id="btn-redo" data-i18n-title="redo_t" title="Rehacer (Ctrl+Y)">↷</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Rail de herramientas -->
+    <nav class="toolrail" aria-label="Herramientas">
+      <button class="tool is-active" data-tool="pencil" data-i18n-title="tool_pencil_t" title="Lápiz (B)">
+        <svg viewBox="0 0 24 24"><path d="M4 20l3-1 9-9-2-2-9 9-1 3z"/><path d="M15 6l3 3"/></svg>
+        <span data-i18n="tool_pencil">Lápiz</span>
+      </button>
+      <button class="tool" data-tool="fill" data-i18n-title="tool_fill_t" title="Relleno (G)">
+        <svg viewBox="0 0 24 24"><path d="M5 11l6-6 6 6-6 6-6-6z"/><path d="M19 14c1 2 2 3 2 4a2 2 0 1 1-4 0c0-1 1-2 2-4z"/></svg>
+        <span data-i18n="tool_fill">Relleno</span>
+      </button>
+      <button class="tool" data-tool="eraser" data-i18n-title="tool_eraser_t" title="Borrador (E)">
+        <svg viewBox="0 0 24 24"><path d="M4 15l7-7 6 6-4 4H8z"/><path d="M9 20h10"/></svg>
+        <span data-i18n="tool_eraser">Borrar</span>
+      </button>
+      <button class="tool" data-tool="picker" data-i18n-title="tool_picker_t" title="Cuentagotas (I)">
+        <svg viewBox="0 0 24 24"><path d="M5 19l8-8"/><path d="M14 6l4 4-7 7H7v-4z"/></svg>
+        <span data-i18n="tool_picker">Pipeta</span>
+      </button>
+      <button class="tool" data-tool="select" data-i18n-title="tool_select_t" title="Selección (S) · copiar, mover, pegar">
+        <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" stroke-dasharray="0.1 3.4"/></svg>
+        <span data-i18n="tool_select">Selección</span>
+      </button>
+
+      <div class="rail-divider"></div>
+
+      <button class="tool" id="btn-flip-h" data-i18n-title="tool_fliph_t" title="Voltear horizontal">
+        <svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>
+        <span data-i18n="tool_fliph">Voltear ↔</span>
+      </button>
+      <button class="tool" id="btn-flip-v" data-i18n-title="tool_flipv_t" title="Voltear vertical">
+        <svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+        <span data-i18n="tool_flipv">Voltear ↕</span>
+      </button>
+
+      <button class="tool" id="btn-clear" data-i18n-title="tool_clear_t" title="Vaciar tablero">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12"/><path d="M9 7V5h6v2"/><path d="M8 7l1 12h6l1-12"/></svg>
+        <span data-i18n="tool_clear">Vaciar</span>
+      </button>
+    </nav>
+
+    <!-- Lienzo -->
+    <section class="stage" id="stage">
+      <div class="canvas-mat">
+        <div class="board-stack">
+          <img id="refimg" alt="" hidden />
+          <canvas id="board"></canvas>
+          <canvas id="overlay"></canvas>
+        </div>
+      </div>
+      <div class="stage-hud">
+        <div class="ref-controls">
+          <button class="btn btn-sm" id="ref-load" data-i18n="ref_load">Trazar imagen…</button>
+          <div class="ref-active" id="ref-active" hidden>
+            <button class="btn btn-icon" id="ref-toggle" data-i18n-title="ref_toggle_t" title="Mostrar / ocultar referencia">👁</button>
+            <input type="range" id="ref-opacity" min="0" max="100" value="40" data-i18n-title="ref_opacity_t" title="Opacidad" />
+            <button class="btn btn-sm" id="ref-fit" data-i18n-title="ref_fit_t" title="Ajuste de la imagen">Contener</button>
+            <button class="btn btn-icon" id="ref-clear" data-i18n-title="ref_clear_t" title="Quitar referencia">✕</button>
+          </div>
+        </div>
+        <span id="hud-coords" class="mono">—</span>
+        <div class="view-toggle">
+          <button class="vt-tab is-active" data-view="beads" data-i18n="view_beads" data-i18n-title="view_beads_t" title="Vista de cuentas">Cuentas</button>
+          <button class="vt-tab" data-view="chart" data-i18n="view_chart" data-i18n-title="view_chart_t" title="Vista de chart (códigos)">Chart</button>
+        </div>
+        <div class="zoom">
+          <button class="btn btn-icon" id="zoom-out" data-i18n-title="zoom_out_t" title="Alejar">−</button>
+          <span id="zoom-label" class="mono">16px</span>
+          <button class="btn btn-icon" id="zoom-in" data-i18n-title="zoom_in_t" title="Acercar">+</button>
+        </div>
+      </div>
+      <input type="file" id="ref-file" accept="image/*" hidden />
+    </section>
+
+    <!-- Panel de color -->
+    <aside class="colorpanel">
+      <div class="swatch-row">
+        <div class="current-swatch" id="current-swatch"></div>
+        <div class="swatch-info">
+          <div class="hex-field">
+            <label>HEX</label>
+            <input type="text" id="hex-input" class="mono" value="#E8473F" maxlength="7" spellcheck="false" />
+          </div>
+          <div class="bead-label" id="bead-label">—</div>
+        </div>
+      </div>
+
+      <div class="pane-toggle">
+        <button class="pane-tab is-active" data-pane="wheel" data-i18n="pane_wheel">Rueda</button>
+        <button class="pane-tab" data-pane="palette" data-i18n="pane_palette">Paleta</button>
+      </div>
+
+      <div id="pane-wheel">
+        <div class="wheel-wrap">
+          <canvas id="wheel" width="240" height="240"></canvas>
+          <canvas id="wheel-cursor" width="240" height="240" class="wheel-cursor"></canvas>
+        </div>
+        <label class="value-slider">
+          <span data-i18n="brightness">Brillo</span>
+          <input type="range" id="value-range" min="0" max="100" value="91" />
+        </label>
+        <div class="rgb-readout mono" id="rgb-readout">rgb(232, 71, 63)</div>
+      </div>
+
+      <div id="pane-palette" hidden>
+        <input type="text" id="bead-search" class="bead-search" data-i18n-ph="bead_search_ph" placeholder="Buscar por código o nombre…" spellcheck="false" />
+        <div class="bead-list" id="bead-list"></div>
+      </div>
+
+      <div class="recents">
+        <div class="panel-label" data-i18n="recents">Recientes</div>
+        <div class="recents-grid" id="recents"></div>
+      </div>
+
+      <div class="tally">
+        <div class="panel-label">
+          <span data-i18n="tally_label">Cuentas</span> <span class="tally-total mono" id="tally-total">0</span>
+        </div>
+        <div class="tally-list" id="tally-list">
+          <div class="tally-empty" data-i18n="tally_empty">El tablero está vacío.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Diálogo de exportación -->
+  <div class="modal-backdrop" id="export-modal" hidden>
+    <div class="modal">
+      <div class="modal-title" data-i18n="export_title">Exportar PNG</div>
+
+      <div class="export-modes">
+        <button class="export-mode is-active" data-mode="grid">
+          <svg viewBox="0 0 36 36" class="em-icon">
+            <rect x="6" y="6" width="24" height="24" rx="1"/>
+            <path d="M14 6v24M22 6v24M6 14h24M6 22h24"/>
+          </svg>
+          <span class="em-label" data-i18n="em_grid">Cuadrícula</span>
+          <span class="em-desc" data-i18n="em_grid_desc">Patrón para armar, cuenta por cuenta</span>
+        </button>
+        <button class="export-mode" data-mode="hama">
+          <svg viewBox="0 0 36 36" class="em-icon">
+            <circle cx="12" cy="12" r="4.5"/><circle cx="24" cy="12" r="4.5"/>
+            <circle cx="12" cy="24" r="4.5"/><circle cx="24" cy="24" r="4.5"/>
+          </svg>
+          <span class="em-label" data-i18n="em_hama">Hama beads</span>
+          <span class="em-desc" data-i18n="em_hama_desc">Vista de cuentas (anillos) · ideal logo</span>
+        </button>
+        <button class="export-mode" data-mode="pixel">
+          <svg viewBox="0 0 36 36" class="em-icon">
+            <rect x="8" y="8" width="8" height="8"/><rect x="20" y="8" width="8" height="8"/>
+            <rect x="8" y="20" width="8" height="8"/><rect x="20" y="20" width="8" height="8"/>
+          </svg>
+          <span class="em-label" data-i18n="em_pixel">Pixel art</span>
+          <span class="em-desc" data-i18n="em_pixel_desc">Cuadritos sólidos, sin rejilla</span>
+        </button>
+        <button class="export-mode" data-mode="chart">
+          <svg viewBox="0 0 36 36" class="em-icon">
+            <rect x="6" y="6" width="24" height="24" rx="1"/>
+            <path d="M14 6v24M22 6v24M6 14h24M6 22h24"/>
+            <text x="10" y="13" font-size="6" stroke="none" fill="currentColor">A1</text>
+          </svg>
+          <span class="em-label" data-i18n="em_chart">Chart</span>
+          <span class="em-desc" data-i18n="em_chart_desc">Rejilla con el código de cada cuenta</span>
+        </button>
+      </div>
+
+      <div class="export-row">
+        <label class="export-check">
+          <input type="checkbox" id="export-transparent" />
+          <span data-i18n="transparent_bg">Fondo transparente</span>
+        </label>
+        <label class="export-field">
+          <span data-i18n="cell_size">Tamaño de celda</span>
+          <select id="export-cell">
+            <option value="1">1 px</option>
+            <option value="4">4 px</option>
+            <option value="8">8 px</option>
+            <option value="16">16 px</option>
+            <option value="24" selected>24 px</option>
+            <option value="32">32 px</option>
+            <option value="48">48 px</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="export-dims mono" id="export-dims">— px</div>
+
+      <div class="modal-actions">
+        <button class="btn" id="export-cancel" data-i18n="cancel">Cancelar</button>
+        <button class="btn btn-primary" id="export-go" data-i18n="nav_export">Exportar PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lang.js"></script>
+  <script src="beads.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

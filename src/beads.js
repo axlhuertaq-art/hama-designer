@@ -1,0 +1,65 @@
+/* ============================================================
+   Catálogo de cuentas — Hama Midi
+   ------------------------------------------------------------
+   Códigos y HEX de referencias públicas de Hama Midi; nombres
+   del colour chart oficial de Hama (los que no son seguros van
+   como mejor aproximación). Este archivo es EDITABLE: corrige
+   un hex, cambia un nombre o pega otra marca (Perler, Artkal,
+   Nabbi) añadiendo objetos { brand, code, name, hex }.
+   La app usa code + hex; el nombre es de apoyo.
+   ============================================================ */
+window.BEAD_CATALOG = [
+  { brand: 'Hama', code: 'H01', name: 'White',          hex: '#ECEDED' },
+  { brand: 'Hama', code: 'H02', name: 'Cream',          hex: '#F0E8B9' },
+  { brand: 'Hama', code: 'H03', name: 'Yellow',         hex: '#F0B901' },
+  { brand: 'Hama', code: 'H04', name: 'Orange',         hex: '#E64F27' },
+  { brand: 'Hama', code: 'H05', name: 'Red',            hex: '#B63136' },
+  { brand: 'Hama', code: 'H06', name: 'Pink',           hex: '#E1889F' },
+  { brand: 'Hama', code: 'H07', name: 'Purple',         hex: '#694A82' },
+  { brand: 'Hama', code: 'H08', name: 'Blue',           hex: '#2C4690' },
+  { brand: 'Hama', code: 'H09', name: 'Light blue',     hex: '#305CB0' },
+  { brand: 'Hama', code: 'H10', name: 'Green',          hex: '#256847' },
+  { brand: 'Hama', code: 'H11', name: 'Light green',    hex: '#49AE89' },
+  { brand: 'Hama', code: 'H12', name: 'Brown',          hex: '#534137' },
+  { brand: 'Hama', code: 'H17', name: 'Grey',           hex: '#83888A' },
+  { brand: 'Hama', code: 'H18', name: 'Black',          hex: '#2E2F31' },
+  { brand: 'Hama', code: 'H20', name: 'Reddish brown',  hex: '#7F332A' },
+  { brand: 'Hama', code: 'H21', name: 'Light brown',    hex: '#A5693F' },
+  { brand: 'Hama', code: 'H22', name: 'Dark red',       hex: '#A52D36' },
+  { brand: 'Hama', code: 'H26', name: 'Matt rose',      hex: '#DE9B90' },
+  { brand: 'Hama', code: 'H27', name: 'Beige',          hex: '#DEB48B' },
+  { brand: 'Hama', code: 'H28', name: 'Dark green',     hex: '#363F38' },
+  { brand: 'Hama', code: 'H29', name: 'Claret',         hex: '#B9395E' },
+  { brand: 'Hama', code: 'H30', name: 'Burgundy',       hex: '#592F38' },
+  { brand: 'Hama', code: 'H31', name: 'Turquoise',      hex: '#6797AE' },
+  { brand: 'Hama', code: 'H33', name: 'Cerise',         hex: '#FF3956' },
+  { brand: 'Hama', code: 'H43', name: 'Pastel yellow',  hex: '#F0EA37' },
+  { brand: 'Hama', code: 'H44', name: 'Pastel red',     hex: '#EE6972' },
+  { brand: 'Hama', code: 'H45', name: 'Pastel purple',  hex: '#886DB9' },
+  { brand: 'Hama', code: 'H46', name: 'Pastel blue',    hex: '#629ED7' },
+  { brand: 'Hama', code: 'H47', name: 'Pastel green',   hex: '#83CB70' },
+  { brand: 'Hama', code: 'H48', name: 'Pastel pink',    hex: '#CF70B7' },
+  { brand: 'Hama', code: 'H49', name: 'Plum',           hex: '#4998BC' },
+  { brand: 'Hama', code: 'H60', name: 'Marigold',       hex: '#F49422' },
+  { brand: 'Hama', code: 'H70', name: 'Light grey',     hex: '#B6B6D4' },
+  { brand: 'Hama', code: 'H71', name: 'Dark grey',      hex: '#464541' },
+  { brand: 'Hama', code: 'H75', name: 'Light nougat',   hex: '#BF7B4D' },
+  { brand: 'Hama', code: 'H76', name: 'Nougat',         hex: '#663317' },
+  { brand: 'Hama', code: 'H77', name: 'Cloudy white',   hex: '#EDE7DF' },
+  { brand: 'Hama', code: 'H78', name: 'Light peach',    hex: '#FFC99A' },
+  { brand: 'Hama', code: 'H79', name: 'Apricot',        hex: '#F08643' },
+  { brand: 'Hama', code: 'H82', name: 'Wine',           hex: '#962F5C' },
+  { brand: 'Hama', code: 'H83', name: 'Petrol blue',    hex: '#0178A4' },
+  { brand: 'Hama', code: 'H84', name: 'Olive green',    hex: '#8B924C' },
+  { brand: 'Hama', code: 'H95', name: 'Pastel rose',    hex: '#F8CCE0' },
+  { brand: 'Hama', code: 'H96', name: 'Pastel lilac',   hex: '#D4B1E3' },
+  { brand: 'Hama', code: 'H97', name: 'Pastel ice blue',hex: '#A2D3FE' },
+  { brand: 'Hama', code: 'H98', name: 'Pastel mint',    hex: '#9ADBB1' },
+  { brand: 'Hama', code: 'H101', name: 'Eucalyptus',    hex: '#A9C39B' },
+  { brand: 'Hama', code: 'H102', name: 'Forest green',  hex: '#356B2D' },
+  { brand: 'Hama', code: 'H103', name: 'Bright yellow', hex: '#FFE660' },
+  { brand: 'Hama', code: 'H104', name: 'Lime',          hex: '#BCD122' },
+  { brand: 'Hama', code: 'H105', name: 'Peach',         hex: '#FFAC78' },
+  { brand: 'Hama', code: 'H106', name: 'Pastel lavender',hex: '#CCC5ED' },
+  { brand: 'Hama', code: 'H107', name: 'Cornflower',    hex: '#6A87C1' }
+];
